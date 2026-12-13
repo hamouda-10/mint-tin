@@ -1,0 +1,6 @@
+{
+  "name": "كلولي مصر — أقراص نعناع خالية من السكر",
+  "description": "متجر كلولي الرسمي في مصر لأقراص النعناع والمنعشات الخالية من السكر بنكهات طبيعية فاخرة، مع تجربة نكهات تفاعلية وخيارات دفع محلية بالجنيه المصري.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

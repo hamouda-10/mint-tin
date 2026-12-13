@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fff5ea;
+  --ink: #2b1014;
+  --sticker: #3a0b10;
+  --paper: #faf6f1;
+  --surface: #f2ebe3;
+  --sb: 0px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f0847c;
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  overflow-x: hidden;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.font-ruqaa {
+  font-family: "Aref Ruqaa", serif;
+}
+
+.font-arabic {
+  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle paper/film grain overlay on hero stage */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  background-repeat: repeat;
+}
+
+/* Cluley Hero Stage exact design-pixel system */
+.cluley-hero-root {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cluley-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  direction: ltr;
+}
+
+.cluley-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.cluley-art-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.cluley-art canvas,
+.cluley-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cluley-headline {
+  position: absolute;
+  margin: 0;
+  font-family: "Aref Ruqaa", serif;
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  transform: rotate(-7.5deg);
+  direction: rtl;
+  text-align: right;
+  pointer-events: auto;
+  text-shadow: 0 6px 28px rgba(43, 16, 20, 0.14);
+}
+
+.cluley-headline-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0.16em 0.18em 0.16em;
+  margin: -0.14em -0.16em -0.18em -0.16em;
+}
+
+.cluley-headline-line.line-2 {
+  margin-inline-start: 0.32em;
+}
+
+.cluley-word {
+  display: inline-block;
+  transform-origin: 50% 82%;
+  will-change: transform;
+  cursor: default;
+}
+
+/* Nav squiggle underline */
+.cluley-nav-link {
+  position: relative;
+  padding-bottom: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cluley-nav-link .squiggle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 7px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.cluley-nav-link:hover .squiggle,
+.cluley-nav-link.is-active .squiggle {
+  opacity: 1;
+}
+
+/* Hero primary buttons */
+.cluley-pill-cart {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 999px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1);
+  cursor: pointer;
+}
+
+.cluley-pill-cart:hover {
+  transform: scale(1.04);
+}
+
+.cluley-pill-add {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 999px;
+  transition:
+    background-color 0.35s cubic-bezier(0.2, 0.7, 0.1, 1),
+    color 0.35s cubic-bezier(0.2, 0.7, 0.1, 1),
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+  cursor: pointer;
+}
+
+.cluley-hero-root:not(.is-mobile) .cluley-pill-add:hover {
+  background: var(--ink);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+.cluley-pill-add:active {
+  transform: scale(0.96);
+}
+
+.cluley-qty-btn {
+  transition: transform 0.15s ease;
+  cursor: pointer;
+}
+
+.cluley-qty-btn:active {
+  transform: scale(0.8);
+}
+
+.cluley-arrow-btn {
+  border: 1.6px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  border-radius: 999px;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+  cursor: pointer;
+}
+
+.cluley-arrow-btn:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.cluley-arrow-btn:active {
+  transform: scale(0.9);
+}
+
+.cluley-sel-btn {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cluley-sel-btn .sel-tin {
+  width: 100%;
+  height: 100%;
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.7, 0.1, 1),
+    filter 0.3s ease;
+  filter: saturate(0.85);
+}
+
+.cluley-sel-btn:hover .sel-tin {
+  transform: scale(1.1) rotate(-6deg);
+  filter: saturate(1);
+}
+
+.cluley-sel-btn.is-active .sel-tin {
+  transform: scale(1.18);
+  filter: saturate(1.05);
+}
+
+.cluley-sel-btn .sel-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ink);
+  left: -10px;
+  top: 50%;
+  margin-top: -3px;
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.cluley-sel-btn.is-active .sel-dot {
+  transform: scale(1);
+}
+
+.cluley-hero-root.is-mobile .cluley-sel-btn .sel-dot {
+  left: 50%;
+  top: auto;
+  bottom: -6px;
+  margin-top: 0;
+  margin-left: -3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cluley-pill-cart,
+  .cluley-pill-add,
+  .cluley-arrow-btn,
+  .cluley-sel-btn .sel-tin,
+  .cluley-sel-btn .sel-dot {
+    transition: none !important;
+  }
+}
